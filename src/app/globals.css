@@ -4,7 +4,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 3.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

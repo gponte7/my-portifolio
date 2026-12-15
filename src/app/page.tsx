@@ -1,13 +1,7 @@
 import Image from "next/image";
 import { site, skills, type Skill } from "@/data/site";
 import { projects } from "@/data/projects";
-
-const nav = [
-  { href: "#skills", label: "Skills" },
-  { href: "#servicos", label: "Serviços" },
-  { href: "#projetos", label: "Projetos" },
-  { href: "#contato", label: "Contato" },
-];
+import { SiteHeader } from "@/components/SiteHeader";
 
 const linkClass =
   "inline-flex items-center border-2 border-ink px-5 py-2.5 text-sm font-semibold transition-colors";
@@ -63,36 +57,25 @@ function SkillCard({ skill }: { skill: Skill }) {
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-20 border-b-2 border-ink bg-fog/90 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <a href="#inicio" className="font-display text-xl font-extrabold">
-            GPonte
-          </a>
-          <ul className="flex gap-3 text-xs font-semibold sm:gap-8 sm:text-sm">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="underline-offset-4 hover:underline">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main>
         {/* Início */}
-        <section id="inicio" className="mx-auto max-w-6xl px-5 pb-24 pt-12 sm:pt-20">
+        <section id="inicio" className="mx-auto max-w-6xl px-5 pb-2 pt-6 sm:pt-10 lg:pb-24 lg:pt-20">
           <div className="grid items-end gap-14 lg:grid-cols-[1fr_320px]">
             <div>
-              <p className="mb-5 text-lg font-semibold text-cobalt">{site.role}</p>
+              <p className="mb-3 text-base font-semibold text-cobalt sm:mb-5 sm:text-lg">
+                {site.role}
+              </p>
               <h1 className="font-display text-[clamp(3.25rem,11vw,8.5rem)] font-extrabold leading-[0.88] tracking-tight">
                 Guilherme
                 <br />
                 Ponte
               </h1>
-              <p className="mt-8 max-w-md text-lg leading-relaxed text-mute">{site.intro}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-mute sm:mt-8 sm:text-lg">
+                {site.intro}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
                 <a
                   href={site.resume}
                   className={`${linkClass} bg-ink text-fog hover:bg-cobalt hover:border-cobalt`}
@@ -105,7 +88,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[320px]">
+            <div className="relative mx-auto hidden w-full max-w-[320px] lg:block">
               <div className="absolute inset-0 translate-x-3 translate-y-3 bg-cobalt" />
               <div className="relative aspect-[4/5] overflow-hidden border-2 border-ink bg-white">
                 <Image
@@ -119,10 +102,18 @@ export default function Home() {
               </div>
             </div>
           </div>
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-5 flex w-full max-w-6xl items-center gap-3 lg:hidden"
+          >
+            <span className="h-px flex-1 bg-ink/15" />
+            <span className="text-sm text-cobalt">↓</span>
+            <span className="h-px flex-1 bg-ink/15" />
+          </div>
         </section>
 
         {/* Skills */}
-        <section id="skills" className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
+        <section id="skills" className="mx-auto max-w-6xl px-5 pb-14 pt-5 sm:py-24">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-4xl font-extrabold sm:text-5xl">Skills</h2>
@@ -174,7 +165,7 @@ export default function Home() {
         </section>
 
         {/* Projetos */}
-        <section id="projetos" className="mx-auto max-w-6xl px-5 py-24">
+        <section id="projetos" className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:py-24">
           <h2 className="font-display text-4xl font-extrabold sm:text-5xl">Projetos</h2>
 
           <ul className="mt-14 space-y-20">
