@@ -4,7 +4,7 @@ export const site = {
   name: "Guilherme Ponte",
   role: "Desenvolvedor de software",
   intro:
-    "Desenvolvedor front-end com mais de um ano de experiência em React, Next.js e TypeScript, criando interfaces responsivas e componentes reutilizáveis. Estudante de Análise e Desenvolvimento de Sistemas, mantenho projetos ativos e foco em boas práticas.",
+    "Desenvolvedor com mais de dois anos de experiência em React, Next.js e TypeScript, criando interfaces responsivas e componentes reutilizáveis. Estudante de Análise e Desenvolvimento de Sistemas, mantenho projetos ativos e foco em boas práticas.",
   heroImage: "/hero.png", // arquivo dentro de /public
   resume: "/GuilhermePonte.pdf", // arquivo dentro de /public
   email: "guilhermescponte@hotmail.com",
